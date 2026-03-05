@@ -1,7 +1,12 @@
 /* ================= RESET ================= */
+
+/* Tailwind v3 */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Tailwind v4 */
+@import "tailwindcss";
 * {
   margin: 0;
   padding: 0;
@@ -464,7 +469,7 @@ body {
 
 .services-title::after {
   content: "";
-  width: 100px;
+  width: 175px;
   height: 4px;
   background: #1db6ff;
   display: block;

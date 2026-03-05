@@ -2,39 +2,51 @@
 
 import { useState, useRef } from "react";
 import { motion } from "framer-motion";
-import emailjs from "@emailjs/browser";
 
 export default function Contact() {
   const [success, setSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formRef.current) return;
 
     setLoading(true);
 
-    emailjs
-      .sendForm(
-        "service_wpm7gqv",                // YOUR SERVICE ID
-        "template_lxt25vc",               // YOUR TEMPLATE ID
-        formRef.current,
-        "fLLEKN-KsIlnkJ1f9"                // YOUR PUBLIC KEY
-      )
-      .then(
-        () => {
-          setLoading(false);
-          setSuccess(true);
-          formRef.current?.reset();
-          setTimeout(() => setSuccess(false), 3000);
+    const formData = new FormData(formRef.current);
+
+    const data = {
+      name: formData.get("name"),
+      phone: formData.get("phone"),
+      email: formData.get("email"),
+      message: formData.get("message"),
+    };
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
         },
-        (error) => {
-          console.error("EmailJS Error:", error);
-          setLoading(false);
-          alert("Something went wrong. Please try again.");
-        }
-      );
+        body: JSON.stringify(data),
+      });
+
+      const result = await res.json();
+
+      if (result.success) {
+        setSuccess(true);
+        formRef.current.reset();
+        setTimeout(() => setSuccess(false), 3000);
+      } else {
+        alert("Something went wrong. Please try again.");
+      }
+    } catch (error) {
+      console.error("Submit Error:", error);
+      alert("Server error. Please try again.");
+    }
+
+    setLoading(false);
   };
 
   return (
@@ -75,12 +87,18 @@ export default function Contact() {
             />
 
             <input
-              type="text"
-              name="phone"
-              placeholder="Mobile Number*"
-              required
-            />
-
+  type="tel"
+  name="phone"
+  placeholder="Mobile Number*"
+  pattern="[0-9]{10}"
+  maxLength={10}
+  minLength={10}
+  title="Please enter a valid 10-digit mobile number"
+  required
+  onInput={(e) => {
+    e.currentTarget.value = e.currentTarget.value.replace(/\D/g, "");
+  }}
+/>
             <input
               type="email"
               name="email"

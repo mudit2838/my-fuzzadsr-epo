@@ -1,46 +1,53 @@
 "use client";
-
 import { useState } from "react";
 import { FaBars, FaTimes } from "react-icons/fa";
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
+
   return (
+    <>
+      {/* Top Menu Bar */}
+      <div className="top-menu">
+        <span>+91-9310930177</span>
+        <span>info@fuzzads.com</span>
+        <a
+          href="https://instagram.com/officialfuzzads"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="request-btn"
+        >
+          Request a Call <span className="arrow">→</span>
+        </a>
+      </div>
 
-    <><div className="top-menu">
-      <span>+91-9310930177</span>
-      <span>info@fuzzads.com</span>
-
-      <a
-        href="https://instagram.com/officialfuzzads"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="request-btn"
-      >
-        Request a Call <span className="arrow">→</span>
-      </a>
-    </div><nav className="navbar">
+      {/* Main Navbar */}
+      <nav className="navbar">
         {/* Logo */}
         <div className="logo">
-          <a href="#home"><Image
-            src="/FuzzAds-Logo.png"
-            alt="FuzzAds Logo"
-            width={180}
-            height={50}
-            priority /></a>
+          <Link href="/">
+            <Image
+              src="/FuzzAds-Logo.png"
+              alt="FuzzAds Logo"
+              width={180}
+              height={50}
+              priority
+            />
+          </Link>
         </div>
 
         {/* Nav Links */}
         <div className={`nav-links ${menuOpen ? "active" : ""}`}>
-          <a href="#">Home</a>
-          <a href="#">Services</a>
-          <a href="#">Portfolio</a>
-          <a href="#">About</a>
-          <a href="#" className="active-link">
+          <Link href="/">Home</Link>
+          <Link href="/services">Services</Link>
+          <Link href="/portfolio">Portfolio</Link>
+          <Link href="/about">About</Link>
+          <Link href="/contact" className="active-link">
             Contact
-          </a>
+          </Link>
         </div>
 
         {/* Hamburger */}
@@ -50,6 +57,7 @@ export default function Navbar() {
         >
           {menuOpen ? <FaTimes /> : <FaBars />}
         </div>
-      </nav></>
+      </nav>
+    </>
   );
 }
