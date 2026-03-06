@@ -2,6 +2,7 @@
 
 import { useState, useRef } from "react";
 import { motion } from "framer-motion";
+import emailjs from "@emailjs/browser";
 
 export default function Contact() {
   const [success, setSuccess] = useState(false);
@@ -35,12 +36,23 @@ export default function Contact() {
       const result = await res.json();
 
       if (result.success) {
+
+        /* EMAIL SERVICE ADDED */
+        await emailjs.sendForm(
+          "service_wpm7gqv",
+          "template_lxt25vc",
+          formRef.current,
+          "fLLEKN-KsIlnkJ1f9"
+        );
+
         setSuccess(true);
         formRef.current.reset();
         setTimeout(() => setSuccess(false), 3000);
+
       } else {
         alert("Something went wrong. Please try again.");
       }
+
     } catch (error) {
       console.error("Submit Error:", error);
       alert("Server error. Please try again.");
@@ -87,18 +99,19 @@ export default function Contact() {
             />
 
             <input
-  type="tel"
-  name="phone"
-  placeholder="Mobile Number*"
-  pattern="[0-9]{10}"
-  maxLength={10}
-  minLength={10}
-  title="Please enter a valid 10-digit mobile number"
-  required
-  onInput={(e) => {
-    e.currentTarget.value = e.currentTarget.value.replace(/\D/g, "");
-  }}
-/>
+              type="tel"
+              name="phone"
+              placeholder="Mobile Number*"
+              pattern="[0-9]{10}"
+              maxLength={10}
+              minLength={10}
+              title="Please enter a valid 10-digit mobile number"
+              required
+              onInput={(e) => {
+                e.currentTarget.value = e.currentTarget.value.replace(/\D/g, "");
+              }}
+            />
+
             <input
               type="email"
               name="email"
@@ -128,7 +141,7 @@ export default function Contact() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
           >
-            ✅ Message Sent Successfully!
+            Message Sent Successfully!
           </motion.div>
         )}
       </motion.div>
