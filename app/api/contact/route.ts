@@ -23,13 +23,8 @@ export async function POST(req: Request) {
       createdAt: new Date().toLocaleString(),
     });
 
-    return NextResponse.json({
-      success: true,
-    });
-
+    return NextResponse.json({ success: true, message: "Data saved" }, { status: 200 });
   } catch (error) {
-    return NextResponse.json({
-      success: false,
-    });
+    return NextResponse.json({ success: false, error: "Database error" }, { status: 500 });
   }
 }

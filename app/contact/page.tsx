@@ -69,11 +69,11 @@ export default function ContactPage() {
     <>
       <Navbar />
 
-      <section className="bg-[#09a2ad] pt-24 pb-16 md:pt-32 md:pb-20 flex justify-center px-4 overflow-visible">
+      <section className="bg-[#00a5e0] pt-24 pb-16 md:pt-32 md:pb-20 flex justify-center px-4 overflow-visible">
         <div className="w-full max-w-6xl">
 
           {/* Responsive Image Card */}
-          <div className="relative border-[3px] md:border-4 border-white rounded-2xl md:rounded-3xl shadow-2xl">
+          <div className="relative border-[3px] md:border-4 border-[#00a5e0] rounded-2xl md:rounded-3xl shadow-2xl">
 
             {/* Aspect Ratio Container: 
               Using aspect-video (16:9) ensures the whole image is visible 
@@ -92,8 +92,8 @@ export default function ContactPage() {
             {/* Floating Button - Adjusted to sit perfectly on the bottom border */}
             <div className="absolute left-1/2 -bottom-5 md:-bottom-6 transform -translate-x-1/2 z-10">
               <Link
-                href="#contact-form"
-                className="bg-white text-[#09a2ad] border-2 border-[#09a2ad] hover:bg-[#01b8c2] hover:text-white transition-all duration-300 font-bold px-6 py-2 md:px-10 md:py-3 rounded-full shadow-lg text-sm md:text-base whitespace-nowrap"
+                href="#text"
+                className="bg-[#01b8c2] text-white border-2 border-[#09a2ad] hover:bg-[#01b8c2] hover:text-white font-bold px-6 py-2 md:px-10 md:py-3 rounded-full shadow-lg text-sm md:text-base whitespace-nowrap inline-block transition-transform duration-300 hover:scale-105"
               >
                 Get a free Consultation
               </Link>
@@ -104,16 +104,15 @@ export default function ContactPage() {
       </section>
 
       {/* Contact Section */}
-      {/* Contact Section */}
       <section id="contact-form" className="bg-white py-12 px-4 md:px-6">
 
-        <div className="max-w-5xl mx-auto bg-white border-[3px] border-teal-400 rounded-3xl shadow-xl p-6 md:p-12">
+        <div className="max-w-5xl mx-auto bg-white border-[3px] border-[#00a5e0] rounded-3xl shadow-xl p-6 md:p-12">
 
           {/* FIXED HEADING: Using a custom border-bottom for that "branded" underline look */}
           <div className="flex flex-col items-center mb-8 md:mb-12">
-            <h2 className="text-2xl md:text-4xl font-bold text-[#4B2C85] relative inline-block pb-2">
+            <h2 className="text-2xl md:text-4xl services-title font-bold text-teal-400 relative inline-block pb-2">
               Get In Touch
-              <span className="absolute bottom-0 left-0 w-full h-1 bg-teal-400 rounded-full"></span>
+              {/* <span className="absolute bottom-0 left-0 w-full h-1 bg-teal-400 rounded-full"></span> */}
             </h2>
           </div>
 
@@ -137,13 +136,14 @@ export default function ContactPage() {
                   Full Name*
                 </label>
                 <input
+                id="text"
                   type="text"
                   name="fullName"
                   value={formData.fullName}
                   onChange={handleChange}
                   placeholder="Enter Your Full Name"
                   required
-                  className="w-full border border-gray-300 rounded-lg px-4 py-2 mt-1 text-black focus:outline-none focus:border-teal-400"
+                  className="w-full border border-[#00a5e0] rounded-full px-4 py-2 mt-1 text-black focus:outline-none focus:border-teal-400"
                 />
               </div>
 
@@ -161,7 +161,7 @@ export default function ContactPage() {
                   onChange={handleChange}
                   placeholder="Enter Your Contact Number"
                   required
-                  className="w-full border border-gray-300 rounded-lg px-4 py-2 mt-1 text-black focus:outline-none focus:border-teal-400"
+                  className="w-full border border-[#00a5e0] rounded-full px-4 py-2 mt-1 text-black focus:outline-none focus:border-teal-400"
                   onInput={(e) => {
                     e.currentTarget.value = e.currentTarget.value.replace(/\D/g, "");
                   }}
@@ -179,7 +179,7 @@ export default function ContactPage() {
                   onChange={handleChange}
                   placeholder="Enter Your Email ID"
                   required
-                  className="w-full border border-gray-300 rounded-lg px-4 py-2 mt-1 text-black focus:outline-none focus:border-teal-400"
+                  className="w-full border border-[#00a5e0] rounded-full px-4 py-2 mt-1 text-black focus:outline-none focus:border-teal-400"
                 />
               </div>
 
@@ -193,14 +193,14 @@ export default function ContactPage() {
                   value={formData.message}
                   onChange={handleChange}
                   placeholder="Message"
-                  className="w-full border border-gray-300 rounded-lg px-4 py-2 mt-1 text-black focus:outline-none focus:border-teal-400 resize-none"
+                  className="w-full border border-[#00a5e0] rounded-lg px-4 py-2 mt-1 text-black focus:outline-none focus:border-teal-400 resize-none"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="bg-blue-500 text-white py-3 rounded-full font-bold hover:bg-blue-600 transition mt-2"
+                className="bg-[#00a5e0] text-white py-3 rounded-full font-bold transition-transform duration-300 hover:scale-105 "
               >
                 {loading ? "Sending..." : "Connect Now ✈"}
               </button>
@@ -212,20 +212,22 @@ export default function ContactPage() {
       </section>
 
       {/* SUCCESS POPUP */}
-      {success && (
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="fixed bottom-8 right-8 bg-green-500 text-white px-6 py-4 rounded-xl shadow-lg font-semibold"
-        >
-          Message Sent Successfully!
-        </motion.div>
-      )}
-
+     {success && (
+  <motion.div
+    initial={{ opacity: 0, y: -40 }}
+    animate={{ opacity: 1, y: 0 }}
+    className="fixed top-25 left-1/2 -translate-x-1/2 bg-[#00a5e0] text-white px-6 py-6 rounded-xl shadow-lg text-center"
+  >
+    <p className="font-semibold text-2xl">Thank you for reaching out!</p>
+    <p className="text-2xl mt-1">
+      Your message has been successfully sent. Our team will review it and get back to you within 24 hours.
+    </p>
+  </motion.div>
+)}
       {/* Our Process */}
       <section className="py-20 px-6 text-center bg-white">
 
-        <h2 className="text-3xl services-title md:text-4xl font-bold text-teal-500 mb-2">
+        <h2 className="text-3xl services-title md:text-4xl font-bold text-teal-400 mb-2">
           Our Process
         </h2>
 
@@ -259,8 +261,8 @@ export default function ContactPage() {
         </div>
 
         <Link
-          href="#contact-form"
-          className="bg-blue-500 text-white px-8 py-3 rounded-full font-bold hover:bg-blue-600 transition"
+          href="#text"
+          className="bg-[#01b8c2] text-white px-8 py-3 rounded-full font-bold inline-block transition-transform duration-300 hover:scale-105"
         >
           Get a free Consultation
         </Link>
