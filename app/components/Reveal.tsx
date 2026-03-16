@@ -8,9 +8,12 @@ interface RevealProps {
     width?: "fit-content" | "100%";
     delay?: number;
     fullHeight?: boolean;
+        className?: string;
+
 }
 
 export const Reveal = ({ children, width = "100%", delay = 0.2, fullHeight = false }: RevealProps) => {
+
     return (
         <div style={{ position: "relative", width, ...(fullHeight ? { height: "100%" } : {}) }}>
             <motion.div
