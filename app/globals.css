@@ -7,6 +7,7 @@
 
 /* Tailwind v4 */
 @import "tailwindcss";
+
 * {
   margin: 0;
   padding: 0;
@@ -20,8 +21,55 @@ html {
 body {
   font-family: Arial, sans-serif;
   transition: 0.3s ease;
-  background: #000000;
+  background-color: transparent;
   color: #ffffff;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Blob Animations */
+@keyframes floatBlob1 {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes floatBlob2 {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  33% {
+    transform: translate(-40px, 40px) scale(1.05);
+  }
+
+  66% {
+    transform: translate(30px, -20px) scale(0.95);
+  }
+
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+.animate-blob1 {
+  animation: floatBlob1 8s infinite ease-in-out;
+}
+
+.animate-blob2 {
+  animation: floatBlob2 10s infinite ease-in-out;
 }
 
 /* ================= TOP MENU ================= */
@@ -87,26 +135,14 @@ body {
   font-weight: 500;
   position: relative;
   padding-bottom: 6px;
-  transition: 0.3s ease;
-}
-
-.nav-links a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 0%;
-  height: 2px;
-  background: #00a5e0;
-  transition: width 0.3s ease;
+  background: linear-gradient(#00a5e0, #00a5e0) right bottom / 0 2px no-repeat;
+  transition: background-size 0.3s ease, color 0.3s ease;
 }
 
 .nav-links a:hover {
   color: #00a5e0;
-}
-
-.nav-links a:hover::after {
-  width: 100%;
+  background-position: left bottom;
+  background-size: 100% 2px;
 }
 
 .hamburger {
@@ -123,7 +159,7 @@ body {
   min-height: 100vh;
   padding-top: 180px;
   padding-bottom: 40px;
-  background: #000;
+  background: transparent;
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -205,7 +241,7 @@ body {
 .clients-section {
   position: relative;
   z-index: 5;
-  background: #000000;
+  /* background: transparent; */
   padding: 40px 5% 80px 5%;
   text-align: center;
 }
@@ -236,30 +272,36 @@ body {
 /* Slider */
 
 .clients-slider {
-  overflow-x: hidden;   /* keep horizontal hidden */
-  overflow-y: visible;  /* allow vertical growth */
+  overflow-x: hidden;
+  /* keep horizontal hidden */
+  overflow-y: visible;
+  /* allow vertical growth */
   width: 100%;
   margin-bottom: 40px;
 }
 
 .clients-track {
   display: flex;
-  gap: 40px;              /* reduced from 80px */
+  gap: 40px;
+  /* reduced from 80px */
   width: max-content;
   animation: scrollClients 30s linear infinite;
 }
 
 .client-card {
   min-width: 190px;
-  height: 190px;              /* slightly taller */
+  height: 190px;
+  /* slightly taller */
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 15px 0;            /* space for hover scale */
+  padding: 15px 0;
+  /* space for hover scale */
 }
 
 .client-card img {
-  width: 170px;           /* increased size */
+  width: 170px;
+  /* increased size */
   height: auto;
   border-radius: 10px;
   transition: 0.4s ease;
@@ -302,8 +344,13 @@ body {
 /* Animation */
 
 @keyframes scrollClients {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 /* ================= CONTACT SECTION ================= */
@@ -312,8 +359,10 @@ body {
   background: #000;
   padding: 100px 5%;
   display: flex;
-  flex-direction: column;   /* IMPORTANT FIX */
-  align-items: center;      /* Center everything */
+  flex-direction: column;
+  /* IMPORTANT FIX */
+  align-items: center;
+  /* Center everything */
 }
 
 /* CARD */
@@ -321,10 +370,10 @@ body {
 .contact-card {
   width: 100%;
   max-width: 1100px;
-  background: #000;
+  background: #ffffff;
   border-radius: 20px;
-  border: 2px solid #00a5e0;
-  box-shadow: 0 0 25px rgba(0,165,224,0.3);
+  border: 2px solid #e5e7eb;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
   padding: 50px;
   display: flex;
   gap: 50px;
@@ -343,6 +392,7 @@ body {
   font-size: 42px;
   text-align: center;
   margin-bottom: 10px;
+  color: #111827;
 }
 
 .contact-underline {
@@ -372,9 +422,9 @@ body {
 .contact-form textarea {
   padding: 18px;
   border-radius: 30px;
-  border: 2px solid #00a5e0;
-  background: transparent;
-  color: #fff;
+  border: 2px solid #e5e7eb;
+  background: #f9fafb;
+  color: #111827;
   font-size: 16px;
   outline: none;
   transition: all 0.3s ease;
@@ -384,7 +434,7 @@ body {
 .contact-form input:focus,
 .contact-form textarea:focus {
   border-color: #00e0ff;
-  box-shadow: 
+  box-shadow:
     0 0 8px rgba(0, 165, 224, 0.6),
     0 0 20px rgba(0, 165, 224, 0.4);
 }
@@ -494,14 +544,15 @@ body {
 
 /* Card */
 .service-card {
-  background: #0b0b0b;
-  border: 2px solid #1db6ff;
+  background: #ffffff;
+  border: 2px solid #e5e7eb;
   border-radius: 20px;
   padding: 45px 30px;
   cursor: pointer;
   transition: all 0.4s ease;
   position: relative;
   overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
 }
 
 /* Glow background */
@@ -531,11 +582,12 @@ body {
 .service-card h3 {
   font-size: 20px;
   margin-bottom: 15px;
+  color: #111827;
 }
 
 .service-card p {
   font-size: 14px;
-  color: #ccc;
+  color: #4b5563;
   line-height: 1.6;
 }
 
@@ -607,7 +659,7 @@ body {
 }
 
 .footer-logo-image {
-  width: 180px;   /* Control visible size here */
+  width: 180px;
   height: auto;
   object-fit: contain;
 }
@@ -654,6 +706,7 @@ body {
   font-size: 15px;
   margin-top: 3px;
   transition: 0.3s ease;
+  flex-shrink: 0;
 }
 
 .contact-item a {
@@ -693,7 +746,7 @@ body {
 .footer-col ul li a {
   text-decoration: none;
   color: #ccc;
-  display: inline-block;   /* important */
+  display: inline-block;
   transition: 0.3s ease;
 }
 
@@ -731,39 +784,97 @@ body {
   color: #aaa;
 }
 
-/* Responsive */
+/* ---- Tablet (≤992px): 2-column grid ---- */
 @media (max-width: 992px) {
   .footer-container {
     grid-template-columns: 1fr 1fr;
-    gap: 50px;
+    gap: 40px;
+  }
+
+  .logo-col {
+    align-items: flex-start;
   }
 }
 
-@media (max-width: 600px) {
+/* ---- Mobile Landscape / Large Phone (≤768px): single column, centred ---- */
+@media (max-width: 768px) {
+  .footer {
+    padding: 50px 6% 24px;
+  }
+
   .footer-container {
     grid-template-columns: 1fr;
+    gap: 36px;
+    text-align: center;
+  }
+
+  .logo-col {
+    align-items: center;
+    padding-right: 0;
+  }
+
+  .footer-logo-image {
+    width: 160px;
   }
 
   .footer-logo-img {
-    width: 260px;
-    height: 120px;
+    margin-bottom: 16px;
+  }
+
+  .social-icons {
+    justify-content: center;
+  }
+
+  .footer-col h3 {
+    font-size: 17px;
+    margin-bottom: 16px;
+  }
+
+  .footer-col ul li {
+    margin-bottom: 10px;
+  }
+
+  .contact-item {
+    justify-content: center;
+    text-align: left;
+  }
+
+  .map-box iframe {
+    height: 160px;
+  }
+
+  .footer-bottom {
+    margin-top: 40px;
+    font-size: 12px;
   }
 }
 
-/* Responsive */
-@media (max-width: 992px) {
-  .footer-container {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-@media (max-width: 600px) {
-  .footer-container {
-    grid-template-columns: 1fr;
-  }
-
+/* ---- Small Mobile (≤480px) ---- */
+@media (max-width: 480px) {
   .footer {
     padding: 40px 5% 20px;
+  }
+
+  .footer-logo-image {
+    width: 140px;
+  }
+
+  .social-icons {
+    gap: 14px;
+    font-size: 16px;
+  }
+
+  .footer-col h3 {
+    font-size: 16px;
+  }
+
+  .footer-col ul li,
+  .contact-item {
+    font-size: 13px;
+  }
+
+  .map-box iframe {
+    height: 140px;
   }
 }
 
@@ -820,10 +931,10 @@ body {
 }
 
 /* When input has value or focus */
-.floating-group input:focus + label,
-.floating-group input:not(:placeholder-shown) + label,
-.floating-group textarea:focus + label,
-.floating-group textarea:not(:placeholder-shown) + label {
+.floating-group input:focus+label,
+.floating-group input:not(:placeholder-shown)+label,
+.floating-group textarea:focus+label,
+.floating-group textarea:not(:placeholder-shown)+label {
   top: -10px;
   left: 15px;
   background: #000;
@@ -843,7 +954,7 @@ body {
   padding: 12px 20px;
   border-radius: 10px;
   font-size: 14px;
-  box-shadow: 0 0 15px rgba(0,165,224,0.5);
+  box-shadow: 0 0 15px rgba(0, 165, 224, 0.5);
 }
 
 
@@ -877,11 +988,13 @@ body {
 @media (max-width: 768px) {
 
   .nav-links {
-    display: none;   /* hide normal links */
+    display: none;
+    /* hide normal links */
   }
 
   .hamburger {
-    display: block;  /* show hamburger only on mobile */
+    display: block;
+    /* show hamburger only on mobile */
   }
 
 }
@@ -914,4 +1027,26 @@ body {
   .contact-stat p {
     font-size: 14px;
   }
+}
+
+
+
+
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-40px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.animate-float {
+  animation: float 10s ease-in-out infinite;
 }

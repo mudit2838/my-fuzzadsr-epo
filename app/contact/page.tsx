@@ -1,13 +1,35 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
+import emailjs from "@emailjs/browser";
 import { motion } from "framer-motion";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import Image from "next/image";
-import Link from "next/link";
+
+import { Reveal } from "../components/Reveal";
+import BackgroundGlow from "../components/BackgroundGlow";
 
 export default function ContactPage() {
+
+   const formRef = useRef<HTMLFormElement>(null);
+  const scrollToSection = () => {
+    const section = document.getElementById("contact-form");
+    const input = document.getElementById("text1");
+
+    if (section) {
+      section.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
+
+    setTimeout(() => {
+      if (input) {
+        input.focus();
+      }
+    }, 600); // wait for scroll to finish
+  };
 
   const [formData, setFormData] = useState({
     fullName: "",
@@ -17,259 +39,321 @@ export default function ContactPage() {
   });
 
   const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(false); // NEW
+  const [success, setSuccess] = useState(false);
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  e.preventDefault();
+  if (!formRef.current) return;
 
-    setLoading(true);
+  setLoading(true);
 
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
+  try {
+
+    // Send email via EmailJS
+    await emailjs.sendForm(
+      "service_wpm7gqv",
+      "template_lxt25vc",
+      formRef.current,
+      "fLLEKN-KsIlnkJ1f9"
+    );
+
+    // Save to MongoDB
+    const res = await fetch("/api/contact", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        name: formData.fullName,
+        phone: formData.phone,
+        email: formData.email,
+        message: formData.message,
+        website: "",
+        source: "contact-page",
+      }),
+    });
+
+    const result = await res.json();
+
+    if (result.success) {
+      setSuccess(true);
+
+      setFormData({
+        fullName: "",
+        phone: "",
+        email: "",
+        message: "",
       });
 
-      const data = await res.json();
+      setTimeout(() => setSuccess(false), 3000);
 
-      if (data.success) {
-        setSuccess(true); // SHOW POPUP
-        setFormData({
-          fullName: "",
-          phone: "",
-          email: "",
-          message: "",
-        });
-
-        setTimeout(() => setSuccess(false), 3000);
-      } else {
-        alert("Something went wrong.");
-      }
-    } catch (error) {
-      console.error(error);
-      alert("Server error.");
+    } else {
+      alert(result.error || "Something went wrong.");
     }
 
-    setLoading(false);
-  };
+  } catch (error) {
+    console.error("Submit Error:", error);
+    alert("Server error. Please try again.");
+  }
+
+  setLoading(false);
+};
 
   return (
-    <>
+    <div className="text-white min-h-screen relative">
+      <BackgroundGlow />
       <Navbar />
 
-      <section className="bg-[#00a5e0] pt-24 pb-16 md:pt-32 md:pb-20 flex justify-center px-4 overflow-visible">
-        <div className="w-full max-w-6xl">
+      <section className="relative w-full overflow-hidden z-10">
+        {/* Full-width Image Background */}
+        <div className="relative w-full h-[400px] sm:h-[500px] md:h-[650px] lg:h-[800px]">
+          <div className="absolute inset-0 bg-black/30 z-10"></div>
+          <Image
+            src="/contact-hero.jpeg"
+            alt="FuzzAds Business Meeting Scene"
+            fill
+            className="object-cover object-center"
+            priority
+            sizes="100vw"
+          />
 
-          {/* Responsive Image Card */}
-          <div className="relative border-[3px] md:border-4 border-[#00a5e0] rounded-2xl md:rounded-3xl shadow-2xl">
+          {/* Hero Content Overlay */}
+          <div className="absolute inset-0 z-20 flex flex-col items-center justify-center px-4">
+            <Reveal>
+              <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 text-center drop-shadow-2xl">
+                Let&apos;s Build Your <span className="text-[#00a5e0]">Success</span>
+              </h1>
+            </Reveal>
+            <Reveal delay={0.2}>
+              <p className="text-lg md:text-xl text-gray-200 max-w-2xl mx-auto text-center mb-10 drop-shadow-lg">
+                High-impact digital marketing and premium web solutions tailored for your brand growth.
+              </p>
+            </Reveal>
 
-            {/* Aspect Ratio Container: 
-              Using aspect-video (16:9) ensures the whole image is visible 
-              and scales perfectly across all screen sizes.
-          */}
-            <div className="relative aspect-video w-full rounded-2xl md:rounded-3xl overflow-hidden">
-              <Image
-                src="/contact-hero.jpeg"
-                alt="FuzzAds Business Meeting Scene"
-                fill
-                className="object-cover object-center"
-                priority
-              />
-            </div>
-
-            {/* Floating Button - Adjusted to sit perfectly on the bottom border */}
-            <div className="absolute left-1/2 -bottom-5 md:-bottom-6 transform -translate-x-1/2 z-10">
-              <Link
-                href="#text"
-                className="bg-[#01b8c2] text-white border-2 border-[#09a2ad] hover:bg-[#01b8c2] hover:text-white font-bold px-6 py-2 md:px-10 md:py-3 rounded-full shadow-lg text-sm md:text-base whitespace-nowrap inline-block transition-transform duration-300 hover:scale-105"
-              >
-                Get a free Consultation
-              </Link>
-            </div>
+            <button
+              onClick={scrollToSection}
+              className="bg-[#01b8c2] text-white border-none font-bold px-10 py-4 rounded-full shadow-[0_5px_20px_rgba(1,184,194,0.4)] text-lg transition-all duration-300 hover:scale-105 hover:shadow-[0_8px_30px_rgba(1,184,194,0.6)]"
+            >
+              Get a free Consultation
+            </button>
 
           </div>
         </div>
       </section>
 
       {/* Contact Section */}
-      <section id="contact-form" className="bg-white py-12 px-4 md:px-6">
-
-        <div className="max-w-5xl mx-auto bg-white border-[3px] border-[#00a5e0] rounded-3xl shadow-xl p-6 md:p-12">
-
-          {/* FIXED HEADING: Using a custom border-bottom for that "branded" underline look */}
-          <div className="flex flex-col items-center mb-8 md:mb-12">
-            <h2 className="text-2xl md:text-4xl services-title font-bold text-teal-400 relative inline-block pb-2">
-              Get In Touch
-              {/* <span className="absolute bottom-0 left-0 w-full h-1 bg-teal-400 rounded-full"></span> */}
-            </h2>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-8 md:gap-16 items-start">
-
-            {/* Left Image: Moved items-start to ensure it stays aligned properly */}
-            <div className="flex justify-center md:pt-4">
-              <Image
-                src="/Contact.png"
-                alt="Contact Illustration"
-                width={400} // Increased size to match the original design better
-                height={400}
-                className="object-contain w-full max-w-[280px] md:max-w-md"
-              />
+      <section id="contact-form" className="py-24 px-4 md:px-6 relative z-10">
+        <div className="max-w-5xl mx-auto bg-white border border-gray-200 rounded-[2.5rem] shadow-xl p-8 md:p-16">
+          <Reveal delay={0.1}>
+            <div className="flex flex-col items-center mb-12">
+              <h2 className="text-3xl md:text-5xl services-title font-bold relative inline-block pb-4">
+                <span className="text-[#26017b]">Get In</span><span className="text-[#00a5e0]">Touch</span>
+              </h2>
             </div>
-            {/* FORM */}
-            <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          </Reveal>
 
-              <div>
-                <label className="text-sm font-semibold text-gray-700">
-                  Full Name*
-                </label>
-                <input
-                id="text"
-                  type="text"
-                  name="fullName"
-                  value={formData.fullName}
-                  onChange={handleChange}
-                  placeholder="Enter Your Full Name"
-                  required
-                  className="w-full border border-[#00a5e0] rounded-full px-4 py-2 mt-1 text-black focus:outline-none focus:border-teal-400"
-                />
+          <div className="grid md:grid-cols-2 gap-12 md:gap-20 items-start">
+            <Reveal delay={0.3}>
+              <div className="flex justify-center">
+                <div className="relative w-full max-w-md">
+                  {/* Decorative Glow behind image */}
+                  <div className="absolute -inset-4 bg-[#00a5e0]/20 blur-3xl rounded-full opacity-50"></div>
+                  <Image
+                    src="/Contact.png"
+                    alt="Contact Illustration"
+                    width={500}
+                    height={500}
+                    className="object-contain relative z-10 drop-shadow-2xl"
+                  />
+                </div>
               </div>
+            </Reveal>
 
-              <div>
-                <label className="text-sm font-semibold text-gray-700">
-                  Mobile Number*
-                </label>
-                <input
-                  type="tel"
-                  pattern="[0-9]{10}"
-                  maxLength={10}
-                  minLength={10}
-                  name="phone"
-                  value={formData.phone}
-                  onChange={handleChange}
-                  placeholder="Enter Your Contact Number"
-                  required
-                  className="w-full border border-[#00a5e0] rounded-full px-4 py-2 mt-1 text-black focus:outline-none focus:border-teal-400"
-                  onInput={(e) => {
-                    e.currentTarget.value = e.currentTarget.value.replace(/\D/g, "");
-                  }}
-                />
-              </div>
+            <Reveal delay={0.5}>
+              <form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-6">
+                <div className="group">
+                  <label className="text-sm font-bold text-gray-600 group-focus-within:text-[#00a5e0] transition-colors">
+                    Full Name*
+                  </label>
+                  <input
+                    id="text1"
+                    type="text"
+                    name="fullName"
+                    value={formData.fullName}
+                    onChange={handleChange}
+                    placeholder="Enter Your Full Name"
+                    required
+                    className="w-full border border-gray-200 bg-gray-50 rounded-2xl px-5 py-4 mt-2 text-gray-900 focus:outline-none focus:border-[#00a5e0] focus:ring-4 focus:ring-[#00a5e0]/20 hover:bg-white transition-all text-lg"
+                  />
+                </div>
 
-              <div>
-                <label className="text-sm font-semibold text-gray-700">
-                  Email ID*
-                </label>
-                <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder="Enter Your Email ID"
-                  required
-                  className="w-full border border-[#00a5e0] rounded-full px-4 py-2 mt-1 text-black focus:outline-none focus:border-teal-400"
-                />
-              </div>
+                <div className="group">
+                  <label className="text-sm font-bold text-gray-600 group-focus-within:text-[#00a5e0] transition-colors">
+                    Mobile Number*
+                  </label>
+                  <input
+                    type="tel"
+                    pattern="[0-9]{10}"
+                    maxLength={10}
+                    minLength={10}
+                    name="phone"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    placeholder="Enter Your Contact Number"
+                    required
+                    className="w-full border border-gray-200 bg-gray-50 rounded-2xl px-5 py-4 mt-2 text-gray-900 focus:outline-none focus:border-[#00a5e0] focus:ring-4 focus:ring-[#00a5e0]/20 hover:bg-white transition-all text-lg"
+                    onInput={(e) => {
+                      e.currentTarget.value = e.currentTarget.value.replace(/\D/g, "");
+                    }}
+                  />
+                </div>
 
-              <div>
-                <label className="text-sm font-semibold text-gray-700">
-                  Message
-                </label>
-                <textarea
-                  rows={4}
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  placeholder="Message"
-                  className="w-full border border-[#00a5e0] rounded-lg px-4 py-2 mt-1 text-black focus:outline-none focus:border-teal-400 resize-none"
-                />
-              </div>
+                <div className="group">
+                  <label className="text-sm font-bold text-gray-600 group-focus-within:text-[#00a5e0] transition-colors">
+                    Email ID*
+                  </label>
+                  <input
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="Enter Your Email ID"
+                    required
+                    className="w-full border border-gray-200 bg-gray-50 rounded-2xl px-5 py-4 mt-2 text-gray-900 focus:outline-none focus:border-[#00a5e0] focus:ring-4 focus:ring-[#00a5e0]/20 hover:bg-white transition-all text-lg"
+                  />
+                </div>
 
-              <button
-                type="submit"
-                disabled={loading}
-                className="bg-[#00a5e0] text-white py-3 rounded-full font-bold transition-transform duration-300 hover:scale-105 "
-              >
-                {loading ? "Sending..." : "Connect Now ✈"}
-              </button>
+                <div className="group">
+                  <label className="text-sm font-bold text-gray-600 group-focus-within:text-[#00a5e0] transition-colors">
+                    Message
+                  </label>
+                  <textarea
+                    rows={4}
+                    name="message"
+                    value={formData.message}
+                    onChange={handleChange}
+                    placeholder="Tell us about your project"
+                    className="w-full border border-gray-200 bg-gray-50 rounded-2xl px-5 py-4 mt-2 text-gray-900 focus:outline-none focus:border-[#00a5e0] focus:ring-4 focus:ring-[#00a5e0]/20 hover:bg-white transition-all resize-none text-lg"
+                  />
+                </div>
 
-            </form>
-
+                <motion.button
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  type="submit"
+                  disabled={loading}
+                  className="bg-[#00a5e0] text-white py-4 rounded-2xl font-bold text-xl shadow-[0_5px_15px_rgba(0,165,224,0.3)] hover:shadow-[0_8px_25px_rgba(0,165,224,0.5)] transition-all flex items-center justify-center gap-3"
+                >
+                  {loading ? "Sending..." : (<>Connect Now <span className="text-2xl animate-pulse">✈</span></>)}
+                </motion.button>
+              </form>
+            </Reveal>
           </div>
         </div>
       </section>
 
       {/* SUCCESS POPUP */}
-     {success && (
-  <motion.div
-    initial={{ opacity: 0, y: -40 }}
-    animate={{ opacity: 1, y: 0 }}
-    className="fixed top-25 left-1/2 -translate-x-1/2 bg-[#00a5e0] text-white px-6 py-6 rounded-xl shadow-lg text-center"
-  >
-    <p className="font-semibold text-2xl">Thank you for reaching out!</p>
-    <p className="text-2xl mt-1">
-      Your message has been successfully sent. Our team will review it and get back to you within 24 hours.
-    </p>
-  </motion.div>
-)}
-      {/* Our Process */}
-      <section className="py-20 px-6 text-center bg-white">
-
-        <h2 className="text-3xl services-title md:text-4xl font-bold text-teal-400 mb-2">
-          Our Process
-        </h2>
-
-        {/* <p className="text-gray-500 mb-10">Sample Text</p> */}
-
-        <div className="max-w-4xl mx-auto grid md:grid-cols-3 gap-6 mb-12">
-
-          <div className="bg-gray-50 p-6 rounded-xl shadow">
-            <h3 className="text-3xl font-bold text-teal-500">01</h3>
-            <p className="font-semibold text-gray-900 mt-2">Consultation</p>
-            <p className="text-sm text-gray-500 mt-1">
-              We comprehend your objectives and specifications.            </p>
+      {success && (
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8, y: 50 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.8, y: 50 }}
+          className="fixed bottom-10 right-4 left-4 md:left-auto md:right-10 bg-[#00a5e0] text-white px-8 py-5 rounded-2xl shadow-[0_8px_40px_rgba(0,165,224,0.4)] z-[100] flex items-center gap-4 border border-white/20 backdrop-blur-md"
+        >
+          <div className="w-10 h-10 rounded-full bg-white text-[#00a5e0] flex items-center justify-center text-xl font-bold shadow-inner">✓</div>
+          <div>
+            <p className="font-extrabold text-lg">Success!</p>
+            <p className="text-sm opacity-90">Your message has been sent. We&apos;ll get back to you soon.</p>
           </div>
-          <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-            <h3 className="text-3xl font-bold text-teal-600">02</h3>
-            <p className="text-lg font-semibold text-gray-900 mt-2">Strategy</p>
-            <p className="text-sm text-gray-600 mt-1">
-              We devise a customized plan for your brand.
+        </motion.div>
+      )}
 
-            </p>
+      {/* Our Journey Section */}
+      <section className="py-32 px-6 text-center relative z-10 overflow-hidden">
+        {/* Decorative Background Blob */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#1db6ff]/10 blur-[120px] rounded-full opacity-30 pointer-events-none"></div>
+
+        <Reveal>
+          <div className="mb-20">
+            <h2 className="text-4xl md:text-6xl services-title font-bold text-white mb-6">
+              Our <span className="text-[#00a5e0]">Journey</span>
+            </h2>
+
           </div>
+        </Reveal>
 
-          <div className="bg-gray-50 p-6 rounded-xl shadow">
-            <h3 className="text-3xl font-bold text-teal-500">03</h3>
-            <p className="font-semibold text-gray-900 mt-2">Execution</p>
-            <p className="text-sm text-gray-600 mt-1">
-              We deliver outcomes that generate a significant impact.
-            </p>
+        <div className="max-w-6xl mx-auto relative px-4">
+
+          {/* Animated Connecting Line (Desktop Only) */}
+          <div className="hidden lg:block absolute top-20 left-[10%] right-[10%] h-[3px] bg-white/5 overflow-hidden rounded-full">
+            <motion.div
+              className="h-full bg-gradient-to-r from-[#00a5e0] via-[#01b8c2] to-[#00a5e0] shadow-[0_0_15px_rgba(0,165,224,0.8)]"
+              initial={{ x: "-100%" }}
+              whileInView={{ x: "0%" }}
+              viewport={{ once: true }}
+              transition={{ duration: 1.5, ease: "easeInOut" }}
+            />
           </div>
 
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12 relative z-10">
+            {[
+              {
+                step: "01",
+                title: "Consultation",
+                desc: "We dive deep into your brand's vision, goals, and target audience to build a solid foundation.",
+                delay: 0.2
+              },
+              {
+                step: "02",
+                title: "Strategy",
+                desc: "Our experts devise a data-driven, creative roadmap designed to maximize your digital impact.",
+                delay: 0.4
+              },
+              {
+                step: "03",
+                title: "Execution",
+                desc: "We transform ideas into reality, delivering high-performance results that scale your business.",
+                delay: 0.6
+              }
+            ].map((item, idx) => (
+              <Reveal key={idx} delay={item.delay}>
+                <div className="group bg-white border border-gray-200 p-10 rounded-[2.5rem] shadow-lg hover:border-[#00a5e0]/50 transition-all duration-500 hover:-translate-y-4 flex flex-col h-full items-center text-center">
+
+                  {/* Step Number with Glow */}
+                  <div className="w-20 h-20 rounded-full bg-gray-50 border-2 border-[#00a5e0] flex items-center justify-center text-3xl font-black text-[#00a5e0] mb-8 shadow-[0_0_20px_rgba(0,165,224,0.2)] group-hover:scale-110 group-hover:bg-[#00a5e0] group-hover:text-white group-hover:shadow-[0_0_30px_rgba(0,165,224,0.5)] transition-all duration-500">
+                    {item.step}
+                  </div>
+
+                  <h3 className="text-2xl font-bold text-gray-900 mb-4 group-hover:text-[#00a5e0] transition-colors">{item.title}</h3>
+                  <p className="text-gray-600 leading-relaxed text-sm md:text-base">
+                    {item.desc}
+                  </p>
+
+                  {/* Bottom Glow Element */}
+                  <div className="mt-8 w-12 h-1 bg-gray-200 rounded-full group-hover:w-24 group-hover:bg-[#00a5e0] transition-all duration-500"></div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
 
-        <Link
-          href="#text"
-          className="bg-[#01b8c2] text-white px-8 py-3 rounded-full font-bold inline-block transition-transform duration-300 hover:scale-105"
-        >
-          Get a free Consultation
-        </Link>
-
+        <Reveal delay={0.8}>
+          <div className="mt-24">
+            <button
+              onClick={scrollToSection}
+              className="bg-[#01b8c2] text-white px-12 py-4 rounded-full font-black text-lg inline-block transition-all duration-300 hover:scale-110 hover:shadow-[0_0_30px_rgba(1,184,194,0.5)] border border-white/10"
+            >
+              Start Your Journey Now
+            </button>
+          </div>
+        </Reveal>
       </section>
 
       <Footer />
-    </>
+    </div>
   );
 }

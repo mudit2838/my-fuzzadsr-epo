@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import BackgroundGlow from "./components/BackgroundGlow";
+import WhatsAppButton from "./components/WhatsAppButton";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -57,6 +59,14 @@ export const metadata: Metadata = {
     siteName: "FuzzAds",
     type: "website",
     locale: "en_IN",
+    images: [
+      {
+        url: "https://fuzzads.com/FuzzAds-Logo.png",
+        width: 1200,
+        height: 630,
+        alt: "FuzzAds — Digital Marketing & Web Development Agency",
+      },
+    ],
   },
 
   twitter: {
@@ -64,6 +74,7 @@ export const metadata: Metadata = {
     title: "FuzzAds | Digital Agency",
     description:
       "Web development, SEO & digital marketing solutions that drive real results.",
+    images: ["https://fuzzads.com/FuzzAds-Logo.png"],
   },
 
   alternates: {
@@ -81,9 +92,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#050505] text-white`}
       >
+        <BackgroundGlow />
         {children}
+        <WhatsAppButton />
       </body>
     </html>
   );
