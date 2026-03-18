@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import { Reveal } from "@/app/components/Reveal";
+import { SectionHeading } from "@/app/components/SectionHeading";
 import Footer from "../../components/Footer";
 import Navbar from "../../components/Navbar";
 import BackgroundGlow from "../../components/BackgroundGlow";
@@ -47,22 +48,11 @@ export default function AppDevelopment() {
 
         {/* HERO SECTION */}
         <section className="relative pt-[160px] pb-10 px-5 flex flex-col items-center justify-center text-center">
-          <Reveal>
-            <motion.h1
-              className="text-5xl md:text-7xl font-bold tracking-tight mb-6"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-            >
-              App <span className="text-[#1db6ff]">Development</span>
-            </motion.h1>
-          </Reveal>
+          <SectionHeading title="App Development" highlight="Development" noUnderline={true} />
 
           <Reveal delay={0.2}>
-            <p className="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-10 leading-relaxed">
-              We build powerful mobile applications that deliver seamless
-              performance, intuitive user experiences, and scalable
-              architecture for modern businesses.
+            <p className="text-lg md:text-xl text-gray-100 max-w-3xl mx-auto mb-10 leading-relaxed">
+              From native iOS and Android apps to powerful cross-platform solutions, we build mobile experiences that your users will love and your competitors will envy.
             </p>
           </Reveal>
         </section>
@@ -111,28 +101,31 @@ export default function AppDevelopment() {
         </section>
 
         {/* CTA */}
-        <section className="py-12 px-5 relative flex justify-center">
-          <div className="relative z-10 text-center max-w-3xl w-full bg-white border border-gray-200 p-10 md:p-16 rounded-[3rem] shadow-xl backdrop-blur-md">
+        <section className="py-24 px-5 relative flex justify-center">
+          <div className="relative z-10 text-center max-w-4xl w-full bg-white border border-gray-200 p-12 md:p-20 rounded-[3.5rem] shadow-2xl backdrop-blur-md">
             <Reveal>
-              <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-                Ready to Build <br className="hidden md:block" />{" "}
-                <span className="text-[#1db6ff]">Your Mobile App?</span>
-              </h2>
+              <SectionHeading 
+                title="Ready to Build Your App?" 
+                highlight="App?" 
+                noUnderline={true} 
+                textColor="text-gray-900" 
+                className="mb-8"
+              />
             </Reveal>
             <Reveal delay={0.2}>
-              <p className="text-xl text-gray-600 mb-10">
-                Let our expert developers create a high-performance
-                mobile application that helps your business grow
-                and reach more users.
+              <p className="text-xl text-gray-600 mb-12 max-w-2xl mx-auto">
+                Let our expert developers create a high-performance mobile application that helps your business grow and reach more users.
               </p>
             </Reveal>
             <Reveal delay={0.4}>
-              <Link
-                href="/contact"
-                className="primary-btn text-lg bg-[#00a5e0] inline-block"
-              >
-                Start Your App Project
-              </Link>
+              <div className="flex flex-col sm:flex-row justify-center gap-6">
+                <Link href="/contact" className="primary-btn text-lg bg-[#00a5e0] text-white px-10 py-4 rounded-full font-bold shadow-[0_10px_25px_rgba(0,165,224,0.35)] hover:shadow-[0_12px_35px_rgba(0,165,224,0.5)] transition-all hover:scale-105">
+                  Start Your Project
+                </Link>
+                <Link href="/services" className="primary-btn text-lg bg-[#00a5e0] text-white px-10 py-4 rounded-full font-bold shadow-[0_10px_25px_rgba(0,165,224,0.35)] hover:shadow-[0_12px_35px_rgba(0,165,224,0.5)] transition-all hover:scale-105">
+                  Our Services
+                </Link>
+              </div>
             </Reveal>
           </div>
         </section>

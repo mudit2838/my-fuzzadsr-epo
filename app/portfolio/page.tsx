@@ -9,6 +9,9 @@ import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 import BackgroundGlow from "../components/BackgroundGlow";
 
+import { SectionHeading } from "../components/SectionHeading";
+import { Reveal } from "../components/Reveal";
+
 
 export default function PortfolioPage() {
   const projects = [
@@ -27,56 +30,29 @@ export default function PortfolioPage() {
       <div className="text-white min-h-screen pt-28.75 relative">
         <BackgroundGlow />
         <Navbar />
-        <section className="relative w-full overflow-hidden">
 
-          {/* Image */}
-          <div className="relative w-full h-[350px] sm:h-[450px] md:h-[600px] lg:h-[750px]">
-            <div className="absolute inset-0 bg-black/20"></div>
-            <Image
-              src="/portfolio.png"
-              alt="FuzzAds Portfolio Banner"
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover object-center"
-            />
-          </div>
+        {/* HERO SECTION */}
+        <section className="relative pt-[160px] pb-20 px-5 flex flex-col items-center justify-center text-center">
+          <SectionHeading title="Our Portfolio" highlight="Portfolio" noUnderline={true} />
 
-          {/* Button */}
-          <div className="absolute bottom-20 md:bottom-30 lg:bottom-40 left-1/2 -translate-x-1/2">
-            <Link href="/contact">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-              >
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="bg-[#01b8c2] px-8 md:px-10 py-3 rounded-full font-semibold text-base md:text-lg text-white shadow-[0_5px_20px_rgba(1,184,194,0.4)] transition-all hover:shadow-[0_8px_25px_rgba(1,184,194,0.6)]"
-                >
-                  Get Started
-                </motion.button>
-              </motion.div>
+          <Reveal delay={0.2}>
+            <p className="text-lg md:text-xl text-gray-100 max-w-3xl mx-auto mb-10 leading-relaxed">
+              Explore our journey of transforming bold ideas into high-impact digital realities. From creative branding to complex development, we build for success.
+            </p>
+          </Reveal>
+
+          <Reveal delay={0.4}>
+            <Link href="/contact" className="inline-block bg-[#01b8c2] px-10 py-4 rounded-full font-bold text-lg text-white shadow-[0_5px_20px_rgba(1,184,194,0.4)] transition-all hover:scale-105 hover:shadow-[0_8px_30px_rgba(1,184,194,0.6)]">
+              Start Your Journey
             </Link>
-          </div>
-
+          </Reveal>
         </section>
 
 
         {/* SECTION 2 — PROJECT STATS */}
         <section className="py-20 text-center relative z-10">
           <div className="container mx-auto px-5">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
-              <h2 className="text-4xl md:text-5xl font-bold text-[#00a5e0] mb-2 tracking-wide">Projects</h2>
-              <p className="text-gray-300 font-medium text-lg mb-16">Till Now we have completed</p>
-            </motion.div>
+              <SectionHeading title="Projects" highlight="Projects" />
 
             <div className="flex flex-wrap justify-center gap-12 md:gap-32 items-center">
 
@@ -170,24 +146,32 @@ export default function PortfolioPage() {
           </div>
         </section>
 
-        {/* SECTION 4 — CTA BUTTON */}
-        <section className="pb-32 pt-10 flex justify-center relative z-10">
-          <Link href="/contact">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
-              <motion.button
-                whileHover={{ scale: 1.05, backgroundColor: "#01b8c2", color: "white" }}
-                whileTap={{ scale: 0.95 }}
-                className="bg-[#01b8c2] border-none px-10 py-3 rounded-full font-semibold text-lg text-white shadow-[0_5px_20px_rgba(1,184,194,0.4)] transition-all hover:shadow-[0_8px_25px_rgba(1,184,194,0.6)]"
-              >
-                Get Started
-              </motion.button>
-            </motion.div>
-          </Link>
+        {/* CALL TO ACTION */}
+        <section className="py-24 px-5 relative flex justify-center z-10">
+          <div className="relative z-10 text-center max-w-4xl w-full bg-white border border-gray-200 p-12 md:p-20 rounded-[3.5rem] shadow-2xl backdrop-blur-md">
+            <SectionHeading 
+              title="Let's Build Something Amazing Together" 
+              highlight="Amazing Together" 
+              noUnderline={true} 
+              textColor="text-gray-900" 
+              className="mb-8"
+            />
+            <Reveal delay={0.2}>
+              <p className="text-xl text-gray-600 mb-12 max-w-2xl mx-auto">
+                Stop blending in. Partner with us to create a digital presence that commands attention and converts visitors.
+              </p>
+            </Reveal>
+            <Reveal delay={0.4}>
+              <div className="flex flex-col sm:flex-row justify-center gap-6">
+                <Link href="/contact" className="primary-btn text-lg bg-[#00a5e0] text-white px-10 py-4 rounded-full font-bold transition-all hover:scale-105 shadow-[0_10px_25px_rgba(0,165,224,0.3)] flex items-center justify-center">
+                  Start Your Project
+                </Link>
+                <Link href="/services" className="primary-btn text-lg bg-[#00a5e0] text-white px-10 py-4 rounded-full font-bold transition-all hover:scale-105 shadow-[0_10px_25px_rgba(0,165,224,0.3)] flex items-center justify-center">
+                  Our Services
+                </Link>
+              </div>
+            </Reveal>
+          </div>
         </section>
 
 

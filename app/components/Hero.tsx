@@ -71,7 +71,7 @@ export default function Hero() {
 
         <div className="hero-buttons">
         <button
-        className="primary-btn"
+        className="primary-btn hover:bg-transparent hover:border-[#00a5e0] hover:border-2"
         onClick={() => router.push("/contact")}
       >
         Get Started

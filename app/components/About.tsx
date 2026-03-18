@@ -1,3 +1,4 @@
+import { SectionHeading } from "./SectionHeading";
 import { Reveal } from "./Reveal";
 import { FaRocket, FaLightbulb, FaHandshake, FaChartLine } from "react-icons/fa";
 
@@ -5,7 +6,7 @@ export default function About() {
   const team = [
     { name: "Hritik Singh", role: "Operational Head", img: "/team/mk photo.png" },
     { name: "Anshul Shokhanda", role: "Sales Head", img: "/team/mk photo.png" },
-    { name: "Mudit Chauhan", role: "App Developer", img: "/team/mk photo.png" },
+    { name: "Mudit Kumar", role: "App Developer", img: "/team/mk photo.png" },
     { name: "Saksham Gahlaut", role: "Web Developer", img: "/team/sksm.png" },
   ];
 
@@ -58,9 +59,7 @@ export default function About() {
 
             <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
 
-              <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-8 drop-shadow-[0_4px_20px_rgba(0,165,224,0.5)] tracking-tighter">
-                About <span className="text-[#00a5e0]">FuzzAds</span>
-              </h1>
+              <SectionHeading title="About FuzzAds" highlight="FuzzAds" noUnderline={true} className="text-white mb-8 drop-shadow-[0_4px_20px_rgba(0,165,224,0.5)] tracking-tighter" />
 
               <p className="text-xl md:text-3xl text-gray-100 max-w-4xl drop-shadow-xl font-medium mb-14 leading-tight">
                 We bridge the gap between imagination and digital reality.
@@ -76,10 +75,7 @@ export default function About() {
 
             </div>
 
-            {/* <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 text-white/70">
-              <span className="text-xs tracking-[0.3em] font-medium">SCROLL TO DISCOVER</span>
-              <div className="w-px h-14 bg-gradient-to-b from-transparent via-white/60 to-transparent" />
-            </div> */}
+         
 
           </div>
         </Reveal>
@@ -90,44 +86,62 @@ export default function About() {
 
           {/* STORY */}
 
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <Reveal>
+            <div className="relative group rounded-[3rem] overflow-hidden mb-20 shadow-2xl border border-gray-100/50">
+              
+              {/* Background gradient & glow */}
+              <div className="absolute inset-0 bg-gradient-to-br from-white via-white to-gray-50 z-0"></div>
+              <div className="absolute right-0 top-0 w-[500px] h-[500px] bg-[radial-gradient(circle_at_center,rgba(0,165,224,0.1),transparent_70%)] opacity-70 mix-blend-multiply z-0"></div>
+              <div className="absolute left-0 bottom-0 w-[500px] h-[500px] bg-[radial-gradient(circle_at_center,rgba(38,1,123,0.05),transparent_70%)] opacity-70 mix-blend-multiply z-0"></div>
+              <div className="absolute -inset-1 bg-gradient-to-r from-[#00a5e0]/20 to-[#26017b]/20 blur-xl opacity-0 group-hover:opacity-100 transition duration-700 z-0 pointer-events-none"></div>
 
-            <Reveal fullHeight>
-              <div className="space-y-8 bg-white backdrop-blur-md shadow-lg border border-gray-100 p-10 md:p-14 rounded-3xl h-full flex flex-col justify-center">
-                <h2 className="text-4xl md:text-5xl font-bold text-gray-900 relative w-fit">
-                  <span className="text-[#26017b]">Our</span>&nbsp;
-                  <span className="text-[#00a5e0]">Story</span>
-                  <span className="absolute -bottom-2 left-0 w-full h-[3px] bg-[#00a5e0] rounded-full"></span>
-                </h2>
-                <p className="text-xl text-gray-600 leading-relaxed py-1">
-                  FuzzAds is a creative digital agency dedicated to helping businesses grow through innovative technology and modern marketing strategies.
-                </p>
-
-                <div className="bg-gray-50 border border-gray-200 p-10 rounded-3xl italic">
-                  <p className="text-gray-700 leading-relaxed">
-                    "Our mission is simple: transform every brand&apos;s unique story into impactful digital experiences that help businesses stand out and succeed."
+              <div className="relative z-10 p-10 md:p-16 lg:p-20 flex flex-col lg:flex-row gap-12 lg:gap-20 items-center">
+                
+                {/* Left Side: Title & Mission */}
+                <div className="flex-1 space-y-8">
+                  <SectionHeading title="Our Story" highlight="Story" align="left" textColor="text-gray-900" className="text-4xl md:text-5xl lg:text-6xl font-black leading-tight" />
+                  
+                  <p className="text-xl md:text-2xl text-gray-700 font-medium leading-relaxed">
+                    FuzzAds is a creative digital agency dedicated to helping businesses grow through innovative technology and modern marketing strategies.
                   </p>
+
+                  <div className="bg-gradient-to-r from-gray-50 to-white border-l-4 border-[#00a5e0] p-6 rounded-r-2xl shadow-sm italic relative overflow-hidden group-hover:shadow-md transition-shadow duration-300">
+                     <div className="absolute top-0 right-0 p-4 opacity-5">
+                       <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
+                         <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+                       </svg>
+                     </div>
+                    <p className="text-gray-800 text-lg leading-relaxed relative z-10">
+                      "Our mission is simple: transform every brand's unique story into impactful digital experiences that help businesses stand out and succeed."
+                    </p>
+                  </div>
                 </div>
-              </div>
-            </Reveal>
 
-            <Reveal delay={0.2} fullHeight>
-              <div className="relative group h-full">
-                <div className="absolute -inset-1 bg-gradient-to-r from-[#00a5e0] to-[#26017b] rounded-3xl blur opacity-25 group-hover:opacity-50 transition duration-500"></div>
+                {/* Right Side: Description */}
+                <div className="flex-1 space-y-6 text-gray-600 text-lg md:text-xl leading-relaxed relative">
+                  
+                  {/* Decorative element */}
+                  <div className="hidden lg:block absolute -left-10 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-gray-200 to-transparent"></div>
 
-                <div className="relative bg-white shadow-lg backdrop-blur-md border border-gray-100 p-10 md:p-14 rounded-3xl text-gray-600 space-y-8 text-lg h-full flex flex-col justify-center">
                   <p>
-                    We build powerful digital solutions—from websites and mobile apps to SEO and marketing campaigns—that attract the right audience and drive real results.
+                    We build powerful digital solutions—from <span className="text-gray-900 font-semibold">websites and mobile apps</span> to <span className="text-gray-900 font-semibold">SEO and marketing campaigns</span>—that attract the right audience and drive real results.
                   </p>
 
                   <p>
-                    By combining deep technical expertise with a funky, creative approach, we ensure that your digital presence is not just functional, but unforgettable.
+                    By combining deep technical expertise with a funky, creative approach, we ensure that your digital presence is not just functional, but <span className="text-[#00a5e0] font-bold">unforgettable</span>.
                   </p>
+                  
+                  <div className="pt-6">
+                    <div className="flex items-center gap-4 text-sm font-bold tracking-widest uppercase text-gray-400">
+                      <span className="w-12 h-px bg-gray-300"></span>
+                      Powered by Innovation
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </Reveal>
 
-          </div>
+              </div>
+            </div>
+          </Reveal>
 
           {/* TEAM */}
 
@@ -135,11 +149,9 @@ export default function About() {
 
             <Reveal>
               <div className="text-center mb-16">
-                <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                  Meet The <span className="text-[#00a5e0]">Visionaries</span>
-                </h2>
+                <SectionHeading title="Meet The Visionaries" highlight="Visionaries" />
 
-                <p className="text-xl text-gray-400 max-w-2xl mx-auto block mt-4">
+                <p className="text-xl text-gray-200 max-w-2xl mx-auto block mt-4">
                   The technical firepower and creative spark behind your next big digital win.
                 </p>
               </div>
@@ -164,7 +176,7 @@ export default function About() {
                       Founder & CEO
                     </p>
 
-                    <h3 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                    <h3 className="text-3xl group-hover:text-[#00a5e0] md:text-4xl font-bold text-gray-900 mb-4">
                       Pratham Chaudhary
                     </h3>
 
@@ -196,7 +208,7 @@ export default function About() {
                         <img
                           src={member.img}
                           alt={`${member.name} - ${member.role}`}
-                          className="w-full h-full object-cover rounded-full border-4 border-white shadow-md relative z-10"
+                          className="w-full h-full object-cover group-hover:border-[#00a5e0] rounded-full border-4 border-white shadow-md relative z-10"
                           loading="lazy"
                         />
 
@@ -228,11 +240,9 @@ export default function About() {
             <Reveal>
               <div className="text-center mb-16">
 
-                <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                  Why <span className="text-[#00a5e0]">FuzzAds?</span>
-                </h2>
+                <SectionHeading title="Why FuzzAds?" highlight="FuzzAds?" />
 
-                <p className="text-xl text-gray-400 max-w-2xl mx-auto block mt-4">
+                <p className="text-xl text-gray-200 max-w-2xl mx-auto block mt-4">
                   Our core values drive your success.
                 </p>
 

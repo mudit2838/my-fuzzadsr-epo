@@ -1,3 +1,4 @@
+import { SectionHeading } from "@/app/components/SectionHeading";
 import { Reveal } from "@/app/components/Reveal";
 import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
@@ -12,9 +13,7 @@ export default function RefundPolicy() {
 
         {/* HERO */}
         <section className="relative pt-[160px] pb-12 px-5 flex flex-col items-center justify-center text-center">
-          <Reveal>
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-4">Refund <span className="text-[#00a5e0]">Policy</span></h1>
-          </Reveal>
+          <SectionHeading title="Refund Policy" highlight="Policy" noUnderline={true} />
           <Reveal delay={0.01}>
             <p className="text-lg text-gray-400 font-medium">Effective Date: 8 March 2026</p>
           </Reveal>

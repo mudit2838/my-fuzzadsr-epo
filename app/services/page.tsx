@@ -12,6 +12,7 @@ import {
 } from "react-icons/fa";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
+import { SectionHeading } from "../components/SectionHeading";
 import BackgroundGlow from "../components/BackgroundGlow";
 
 // ----------------------------------------------------------------------
@@ -120,19 +121,10 @@ export default function ServicesPage() {
       {/* 1. HERO SECTION */}
       <section className="relative pt-[160px] pb-20 px-5 flex flex-col items-center justify-center text-center">
 
-        <Reveal>
-          <motion.h1
-            className="text-5xl md:text-7xl font-bold tracking-tight mb-6"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-          >
-            Our <span className="text-[#1db6ff]">Services</span>
-          </motion.h1>
-        </Reveal>
+        <SectionHeading title="Our Services" highlight="Services" noUnderline={true} />
 
         <Reveal delay={0.2}>
-          <p className="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-10 leading-relaxed">
+          <p className="text-lg md:text-xl text-gray-100 max-w-3xl mx-auto mb-10 leading-relaxed">
             From funky web design to hyper-targeted SEO, we deliver the technical firepower and creative spark to make your business unstoppable in the digital landscape.
           </p>
         </Reveal>
@@ -147,12 +139,7 @@ export default function ServicesPage() {
       {/* 2. SERVICES OVERVIEW SECTION */}
       <section className="py-20 px-5 max-w-7xl mx-auto">
         <Reveal>
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 relative pb-4 inline-block">
-              Core Capabilities
-              <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-16 h-1 bg-[#00a5e0] rounded-full"></span>
-            </h2>
-          </div>
+            <SectionHeading title="Core Capabilities" highlight="Capabilities" className="mb-4" />
         </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -187,8 +174,8 @@ export default function ServicesPage() {
           <Reveal>
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 border-b border-white/10 pb-6">
               <div>
-                <h2 className="text-3xl md:text-5xl font-bold mb-4">Web <span className="text-[#1db6ff]">Development</span></h2>
-                <p className="text-gray-400 max-w-2xl">High-performance digital experiences built for speed, scale, and conversion.</p>
+                <SectionHeading title="Web Development" highlight="Development" align="left" className="mb-4" />
+                <p className="text-gray-200 max-w-2xl">High-performance digital experiences built for speed, scale, and conversion.</p>
               </div>
               <Link href="/services/web-development" className="text-[#1db6ff] hover:text-white transition-colors duration-300 flex items-center gap-2 mt-4 md:mt-0 font-medium">
                 View Service Details <FaArrowRight />
@@ -220,8 +207,8 @@ export default function ServicesPage() {
           <Reveal>
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 border-b border-white/10 pb-6">
               <div>
-                <h2 className="text-3xl md:text-5xl font-bold mb-4">App <span className="text-[#1db6ff]">Development</span></h2>
-                <p className="text-gray-400 max-w-2xl">Beautiful native and cross-platform mobile apps your users will love.</p>
+                <SectionHeading title="App Development" highlight="Development" align="left" className="mb-4" />
+                <p className="text-gray-200 max-w-2xl">Beautiful native and cross-platform mobile apps your users will love.</p>
               </div>
               <Link href="/services/app-development" className="text-[#1db6ff] hover:text-white transition-colors duration-300 flex items-center gap-2 mt-4 md:mt-0 font-medium">
                 View Service Details <FaArrowRight />
@@ -253,8 +240,8 @@ export default function ServicesPage() {
           <Reveal>
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 border-b border-white/10 pb-6">
               <div>
-                <h2 className="text-3xl md:text-5xl font-bold mb-4">Digital <span className="text-[#1db6ff]">Marketing</span></h2>
-                <p className="text-gray-400 max-w-2xl">Data-driven strategies that capture attention and drive revenue.</p>
+                <SectionHeading title="Digital Marketing" highlight="Marketing" align="left" className="mb-4" />
+                <p className="text-gray-200 max-w-2xl">Data-driven strategies that capture attention and drive revenue.</p>
               </div>
               <Link href="/services/digital-marketing" className="text-[#1db6ff] hover:text-white transition-colors duration-300 flex items-center gap-2 mt-4 md:mt-0 font-medium">
                 View Service Details <FaArrowRight />
@@ -297,8 +284,8 @@ export default function ServicesPage() {
           <Reveal>
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 border-b border-white/10 pb-6">
               <div>
-                <h2 className="text-3xl md:text-5xl font-bold mb-4">Graphic Design <span className="text-[#1db6ff]">& Branding</span></h2>
-                <p className="text-gray-400 max-w-2xl">Aesthetics that embody your core values and captivate your audience.</p>
+                <SectionHeading title="Graphic Design & Branding" highlight="Branding" align="left" className="mb-4" />
+                <p className="text-gray-200 max-w-2xl">Aesthetics that embody your core values and captivate your audience.</p>
               </div>
               <Link href="/services/graphic-branding" className="text-[#1db6ff] hover:text-white transition-colors duration-300 flex items-center gap-2 mt-4 md:mt-0 font-medium">
                 View Service Details <FaArrowRight />
@@ -329,8 +316,8 @@ export default function ServicesPage() {
       <section className="py-24 px-5 bg-black/20 relative mt-10 border-t border-b border-white/5">
         <div className="max-w-7xl mx-auto text-center relative z-10">
           <Reveal>
-            <h2 className="text-3xl md:text-5xl font-bold mb-4">Our <span className="text-[#1db6ff]">Process</span></h2>
-            <p className="text-gray-400 mb-16 max-w-2xl mx-auto">A proven framework designed to turn your big ideas into measurable success.</p>
+            <SectionHeading title="Our Process" highlight="Process" className="mb-4" />
+            <p className="text-gray-200 mb-16 max-w-2xl mx-auto">A proven framework designed to turn your big ideas into measurable success.</p>
           </Reveal>
 
           <div className="flex flex-col md:flex-row justify-between relative">
@@ -363,20 +350,28 @@ export default function ServicesPage() {
       {/* 8. CALL TO ACTION */}
       <section className="py-24 px-5 relative flex justify-center">
 
-        <div className="relative z-10 text-center max-w-3xl w-full bg-white border border-gray-200 p-10 md:p-16 rounded-[3rem] shadow-xl backdrop-blur-md">
+        <div className="relative z-10 text-center max-w-4xl w-full bg-white border border-gray-200 p-12 md:p-20 rounded-[3.5rem] shadow-2xl backdrop-blur-md">
           <Reveal>
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">Let’s Build Something <br className="hidden md:block" /> <span className="text-[#1db6ff]">Amazing Together</span></h2>
+            <SectionHeading 
+              title="Let's Build Something Amazing Together" 
+              highlight="Amazing Together" 
+              noUnderline={true} 
+              textColor="text-gray-900" 
+              className="mb-8" 
+            />
           </Reveal>
           <Reveal delay={0.2}>
-            <p className="text-xl text-gray-600 mb-10">Stop blending in. Partner with us to create a digital presence that commands attention and converts visitors.</p>
+            <p className="text-xl text-gray-600 mb-12 max-w-2xl mx-auto">
+              Stop blending in. Partner with us to create a digital presence that commands attention and converts visitors.
+            </p>
           </Reveal>
           <Reveal delay={0.4}>
-            <div className="flex flex-col sm:flex-row justify-center gap-5">
-              <Link href="/contact" className="primary-btn text-lg bg-[#00a5e0]">
+            <div className="flex flex-col sm:flex-row justify-center gap-6">
+              <Link href="/contact" className="primary-btn text-lg bg-[#00a5e0] text-white px-10 py-4 rounded-full font-bold transition-all hover:scale-105 shadow-[0_10px_25px_rgba(0,165,224,0.3)]">
                 Start Your Project
               </Link>
-              <Link href="/about" className="primary-btn text-lg">
-                About Our Agency
+              <Link href="/services" className="primary-btn text-lg bg-[#00a5e0] text-white px-10 py-4 rounded-full font-bold transition-all hover:scale-105 shadow-[0_10px_25px_rgba(0,165,224,0.3)]">
+                Our Services
               </Link>
             </div>
           </Reveal>

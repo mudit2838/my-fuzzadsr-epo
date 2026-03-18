@@ -11,6 +11,7 @@ import {
 } from "react-icons/fa";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
+import { SectionHeading } from "../components/SectionHeading";
 import BackgroundGlow from "../components/BackgroundGlow";
 
 
@@ -122,18 +123,9 @@ export default function IndustriesPage() {
               <FaCheckCircle className="text-xs" /> Specialized Across Sectors
             </motion.div>
           </Reveal>
-          <Reveal delay={0.1}>
-            <motion.h1
-              className="text-5xl md:text-7xl font-bold tracking-tight mb-6"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-            >
-              Industries We <span className="text-[#1db6ff]">Transform</span>
-            </motion.h1>
-          </Reveal>
+          <SectionHeading title="Industries We Transform" highlight="Transform" noUnderline={true} />
           <Reveal delay={0.2}>
-            <p className="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-10 leading-relaxed">
+            <p className="text-lg md:text-xl text-gray-100 max-w-3xl mx-auto mb-10 leading-relaxed">
               We don&apos;t believe in one-size-fits-all. Every industry is unique — so is every strategy we build for you.
             </p>
           </Reveal>
@@ -172,11 +164,8 @@ export default function IndustriesPage() {
         <section className="py-24 px-5 max-w-7xl mx-auto">
           <Reveal>
             <div className="text-center mb-16">
-              <h2 className="text-3xl md:text-5xl font-bold mb-4 relative pb-4 inline-block">
-                Our Industry Expertise
-                <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-16 h-1 bg-[#1db6ff] rounded-full"></span>
-              </h2>
-              <p className="text-gray-400 max-w-2xl mx-auto mt-6">
+              <SectionHeading title="Our Industry Expertise" highlight="Expertise" />
+              <p className="text-gray-200 max-w-2xl mx-auto mt-6">
                 Whether you&apos;re a startup or an established enterprise, our team has the expertise to grow your specific market.
               </p>
             </div>
@@ -216,11 +205,8 @@ export default function IndustriesPage() {
         <section className="py-20 px-5 bg-black/20 border-t border-b border-white/5 relative">
           <div className="max-w-5xl mx-auto flex flex-col md:flex-row gap-16 items-center">
             <Reveal className="flex-1">
-              <h2 className="text-3xl md:text-4xl font-bold mb-4">
-                Cross-Industry Expertise, <br />
-                <span className="text-[#1db6ff]">Hyper-Specific Execution</span>
-              </h2>
-              <p className="text-gray-400 leading-relaxed mt-4">
+              <SectionHeading title="Cross-Industry Expertise, Hyper-Specific Execution" highlight="Execution" align="left" />
+              <p className="text-gray-200 leading-relaxed mt-4">
                 Our team combines broad market knowledge with deep, niche-level execution. The patterns we&apos;ve observed across 12+ industries help us anticipate challenges unique to your sector and build smarter, faster.
               </p>
             </Reveal>
@@ -241,25 +227,26 @@ export default function IndustriesPage() {
 
         {/* CTA */}
         <section className="py-24 px-5 relative flex justify-center">
-          <div className="relative z-10 text-center max-w-3xl w-full bg-white border border-gray-200 p-10 md:p-16 rounded-[3rem] shadow-xl">
-            <Reveal>
-              <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-                Your Industry. <br className="hidden md:block" />
-                <span className="text-[#1db6ff]">Our Expertise.</span>
-              </h2>
-            </Reveal>
+          <div className="relative z-10 text-center max-w-4xl w-full bg-white border border-gray-200 p-12 md:p-20 rounded-[3.5rem] shadow-2xl backdrop-blur-md">
+            <SectionHeading 
+              title="Your Industry. Our Expertise." 
+              highlight="Expertise." 
+              noUnderline={true} 
+              textColor="text-gray-900" 
+              className="mb-8"
+            />
             <Reveal delay={0.2}>
-              <p className="text-xl text-gray-600 mb-10">
+              <p className="text-xl text-gray-600 mb-12 max-w-2xl mx-auto">
                 Let&apos;s talk about what&apos;s possible. Book a free consultation and get a custom growth roadmap for your business.
               </p>
             </Reveal>
             <Reveal delay={0.4}>
-              <div className="flex flex-col sm:flex-row justify-center gap-5">
-                <Link href="/contact" className="primary-btn text-lg bg-[#00a5e0]">
-                  Start a Project
+              <div className="flex flex-col sm:flex-row justify-center gap-6">
+                <Link href="/contact" className="primary-btn text-lg bg-[#00a5e0] text-white px-10 py-4 rounded-full font-bold transition-all hover:scale-105 shadow-[0_10px_25px_rgba(0,165,224,0.3)] flex items-center justify-center">
+                  Start Your Project
                 </Link>
-                <Link href="/services" className="primary-btn text-lg">
-                  View Our Services <FaArrowRight className="inline ml-2" />
+                <Link href="/services" className="primary-btn text-lg bg-[#00a5e0] text-white px-10 py-4 rounded-full font-bold transition-all hover:scale-105 shadow-[0_10px_25px_rgba(0,165,224,0.3)] flex items-center justify-center">
+                  Our Services
                 </Link>
               </div>
             </Reveal>

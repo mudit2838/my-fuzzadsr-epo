@@ -191,7 +191,7 @@ body {
 
 .hero-subtitle {
   font-size: 20px;
-  color: #cccccc;
+  color: #f3f4f6;
   line-height: 1.6;
   margin-bottom: 40px;
 }
@@ -266,7 +266,7 @@ body {
   margin: 0 auto 50px auto;
   font-size: 18px;
   line-height: 1.6;
-  color: #b1b1b1;
+  color: #e5e7eb;
 }
 
 /* Slider */
@@ -530,7 +530,7 @@ body {
 .services-subtitle {
   max-width: 750px;
   margin: 0 auto 70px;
-  color: #bbb;
+  color: #e5e7eb;
   line-height: 1.7;
   font-size: 16px;
 }

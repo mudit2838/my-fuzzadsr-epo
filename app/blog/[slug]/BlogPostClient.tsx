@@ -12,6 +12,7 @@ import {
 import Footer from "../../components/Footer";
 import Navbar from "../../components/Navbar";
 import BackgroundGlow from "../../components/BackgroundGlow";
+import { SectionHeading } from "../../components/SectionHeading";
 import { Reveal } from "../../components/Reveal";
 import { blogPosts } from "../../lib/blog-data";
 
@@ -199,22 +200,11 @@ export default function BlogPostClient({ post }: { post: any }) {
 
           </Reveal>
 
-          <Reveal delay={0.1}>
-
-            <motion.h1
-              className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6 text-white leading-tight"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-            >
-              {post.title}
-            </motion.h1>
-
-          </Reveal>
+            <SectionHeading title={post.title} noUnderline={true} />
 
           <Reveal delay={0.2}>
 
-            <p className="text-lg text-gray-300 max-w-2xl leading-relaxed">
+            <p className="text-lg text-gray-100 max-w-2xl leading-relaxed">
               {post.excerpt}
             </p>
 
@@ -264,13 +254,7 @@ export default function BlogPostClient({ post }: { post: any }) {
 
           <section className="px-5 max-w-5xl mx-auto mt-20">
 
-            <Reveal>
-
-              <h2 className="text-2xl md:text-3xl font-bold text-white mb-8">
-                More Articles
-              </h2>
-
-            </Reveal>
+                <SectionHeading title="More Articles" highlight="Articles" />
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 
@@ -332,24 +316,31 @@ export default function BlogPostClient({ post }: { post: any }) {
 
           <Reveal>
 
-            <div className="text-center max-w-2xl w-full bg-white border border-gray-200 p-10 rounded-[3rem] shadow-xl">
-
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                Ready to Grow Your{" "}
-                <span className="text-[#1db6ff]">Business?</span>
-              </h2>
-
-              <p className="text-gray-500 mb-8">
+            <div className="text-center max-w-4xl w-full bg-white border border-gray-200 p-12 md:p-20 rounded-[3.5rem] shadow-2xl backdrop-blur-md">
+              <SectionHeading 
+                title="Ready to Grow Your Business?" 
+                highlight="Business?" 
+                noUnderline={true} 
+                textColor="text-gray-900" 
+                className="mb-8"
+              />
+              <p className="text-xl text-gray-600 mb-12 max-w-2xl mx-auto">
                 Let FuzzAds put these insights to work for your brand.
               </p>
-
-              <Link
-                href="/contact"
-                className="inline-block bg-[#1db6ff] text-white font-bold py-3 px-8 rounded-full shadow-[0_8px_20px_rgba(29,182,255,0.35)] hover:shadow-[0_12px_30px_rgba(29,182,255,0.5)] hover:scale-105 transition-all duration-300"
-              >
-                Get a Free Consultation
-              </Link>
-
+              <div className="flex flex-col sm:flex-row justify-center gap-6">
+                <Link
+                  href="/contact"
+                  className="primary-btn text-lg bg-[#00a5e0] text-white px-10 py-4 rounded-full font-bold shadow-[0_10px_25px_rgba(0,165,224,0.35)] hover:shadow-[0_12px_35px_rgba(0,165,224,0.5)] hover:scale-105 transition-all duration-300"
+                >
+                  Get a Free Consultation
+                </Link>
+                <Link
+                  href="/services"
+                  className="primary-btn text-lg bg-[#00a5e0] text-white px-10 py-4 rounded-full font-bold shadow-[0_10px_25px_rgba(0,165,224,0.35)] hover:shadow-[0_12px_35px_rgba(0,165,224,0.5)] hover:scale-105 transition-all duration-300"
+                >
+                  View Our Services
+                </Link>
+              </div>
             </div>
 
           </Reveal>

@@ -2,17 +2,18 @@
 
 import { useState, useRef } from "react";
 import emailjs from "@emailjs/browser";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import Image from "next/image";
+import Link from "next/link";
 
 import { Reveal } from "../components/Reveal";
 import BackgroundGlow from "../components/BackgroundGlow";
 
 export default function ContactPage() {
 
-   const formRef = useRef<HTMLFormElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
   const scrollToSection = () => {
     const section = document.getElementById("contact-form");
     const input = document.getElementById("text1");
@@ -46,62 +47,62 @@ export default function ContactPage() {
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
-  e.preventDefault();
-  if (!formRef.current) return;
+    e.preventDefault();
+    if (!formRef.current) return;
 
-  setLoading(true);
+    setLoading(true);
 
-  try {
+    try {
 
-    // Send email via EmailJS
-    await emailjs.sendForm(
-      "service_wpm7gqv",
-      "template_lxt25vc",
-      formRef.current,
-      "fLLEKN-KsIlnkJ1f9"
-    );
+      // Send email via EmailJS
+      await emailjs.sendForm(
+        "service_wpm7gqv",
+        "template_lxt25vc",
+        formRef.current,
+        "fLLEKN-KsIlnkJ1f9"
+      );
 
-    // Save to MongoDB
-    const res = await fetch("/api/contact", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        name: formData.fullName,
-        phone: formData.phone,
-        email: formData.email,
-        message: formData.message,
-        website: "",
-        source: "contact-page",
-      }),
-    });
-
-    const result = await res.json();
-
-    if (result.success) {
-      setSuccess(true);
-
-      setFormData({
-        fullName: "",
-        phone: "",
-        email: "",
-        message: "",
+      // Save to MongoDB
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: formData.fullName,
+          phone: formData.phone,
+          email: formData.email,
+          message: formData.message,
+          website: "",
+          source: "contact-page",
+        }),
       });
 
-      setTimeout(() => setSuccess(false), 3000);
+      const result = await res.json();
 
-    } else {
-      alert(result.error || "Something went wrong.");
+      if (result.success) {
+        setSuccess(true);
+
+        setFormData({
+          fullName: "",
+          phone: "",
+          email: "",
+          message: "",
+        });
+
+        setTimeout(() => setSuccess(false), 3000);
+
+      } else {
+        alert(result.error || "Something went wrong.");
+      }
+
+    } catch (error) {
+      console.error("Submit Error:", error);
+      alert("Server error. Please try again.");
     }
 
-  } catch (error) {
-    console.error("Submit Error:", error);
-    alert("Server error. Please try again.");
-  }
-
-  setLoading(false);
-};
+    setLoading(false);
+  };
 
   return (
     <div className="text-white min-h-screen relative">
@@ -136,7 +137,7 @@ export default function ContactPage() {
 
             <button
               onClick={scrollToSection}
-              className="bg-[#01b8c2] text-white border-none font-bold px-10 py-4 rounded-full shadow-[0_5px_20px_rgba(1,184,194,0.4)] text-lg transition-all duration-300 hover:scale-105 hover:shadow-[0_8px_30px_rgba(1,184,194,0.6)]"
+              className="bg-[#00a5e0] text-white border-none font-bold px-10 py-4 rounded-full shadow-[0_5px_20px_rgba(1,184,194,0.4)] text-lg transition-all duration-300 hover:scale-105 hover:shadow-[0_8px_30px_rgba(1,184,194,0.6)]"
             >
               Get a free Consultation
             </button>
@@ -151,7 +152,7 @@ export default function ContactPage() {
           <Reveal delay={0.1}>
             <div className="flex flex-col items-center mb-12">
               <h2 className="text-3xl md:text-5xl services-title font-bold relative inline-block pb-4">
-                <span className="text-[#26017b]">Get In</span><span className="text-[#00a5e0]">Touch</span>
+                <span className="text-[#000]">Get In</span>&nbsp;<span className="text-[#00a5e0]">Touch</span>
               </h2>
             </div>
           </Reveal>
@@ -187,7 +188,7 @@ export default function ContactPage() {
                     onChange={handleChange}
                     placeholder="Enter Your Full Name"
                     required
-                    className="w-full border border-gray-200 bg-gray-50 rounded-2xl px-5 py-4 mt-2 text-gray-900 focus:outline-none focus:border-[#00a5e0] focus:ring-4 focus:ring-[#00a5e0]/20 hover:bg-white transition-all text-lg"
+                    className="w-full border border-gray-200 bg-gray-50 rounded-2xl px-5 py-4 mt-2 text-gray-900 focus:outline-none focus:border-[#00a5e0] focus:ring-1 focus:ring-[#00a5e0] hover:bg-white transition-all text-lg"
                   />
                 </div>
 
@@ -205,7 +206,7 @@ export default function ContactPage() {
                     onChange={handleChange}
                     placeholder="Enter Your Contact Number"
                     required
-                    className="w-full border border-gray-200 bg-gray-50 rounded-2xl px-5 py-4 mt-2 text-gray-900 focus:outline-none focus:border-[#00a5e0] focus:ring-4 focus:ring-[#00a5e0]/20 hover:bg-white transition-all text-lg"
+                    className="w-full border border-gray-200 bg-gray-50 rounded-2xl px-5 py-4 mt-2 text-gray-900 focus:outline-none focus:border-[#00a5e0] focus:ring-1 focus:ring-[#00a5e0] hover:bg-white transition-all text-lg"
                     onInput={(e) => {
                       e.currentTarget.value = e.currentTarget.value.replace(/\D/g, "");
                     }}
@@ -223,7 +224,7 @@ export default function ContactPage() {
                     onChange={handleChange}
                     placeholder="Enter Your Email ID"
                     required
-                    className="w-full border border-gray-200 bg-gray-50 rounded-2xl px-5 py-4 mt-2 text-gray-900 focus:outline-none focus:border-[#00a5e0] focus:ring-4 focus:ring-[#00a5e0]/20 hover:bg-white transition-all text-lg"
+                    className="w-full border border-gray-200 bg-gray-50 rounded-2xl px-5 py-4 mt-2 text-gray-900 focus:outline-none focus:border-[#00a5e0] focus:ring-1 focus:ring-[#00a5e0] hover:bg-white transition-all text-lg"
                   />
                 </div>
 
@@ -237,7 +238,7 @@ export default function ContactPage() {
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Tell us about your project"
-                    className="w-full border border-gray-200 bg-gray-50 rounded-2xl px-5 py-4 mt-2 text-gray-900 focus:outline-none focus:border-[#00a5e0] focus:ring-4 focus:ring-[#00a5e0]/20 hover:bg-white transition-all resize-none text-lg"
+                    className="w-full border border-gray-200 bg-gray-50 rounded-2xl px-5 py-4 mt-2 text-gray-900 focus:outline-none focus:border-[#00a5e0] focus:ring-1 focus:ring-[#00a5e0] hover:bg-white transition-all resize-none text-lg"
                   />
                 </div>
 
@@ -257,23 +258,51 @@ export default function ContactPage() {
       </section>
 
       {/* SUCCESS POPUP */}
-      {success && (
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8, y: 50 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.8, y: 50 }}
-          className="fixed bottom-10 right-4 left-4 md:left-auto md:right-10 bg-[#00a5e0] text-white px-8 py-5 rounded-2xl shadow-[0_8px_40px_rgba(0,165,224,0.4)] z-[100] flex items-center gap-4 border border-white/20 backdrop-blur-md"
+<AnimatePresence>
+  {success && (
+    <motion.div
+      className="fixed top-24 left-1/2 -translate-x-1/2 bg-white/90 backdrop-blur-xl border border-white/40 px-6 py-4 rounded-[2rem] shadow-[0_20px_40px_rgba(0,165,224,0.15)] z-[9999] flex items-center gap-4 overflow-hidden w-max max-w-[90vw]"
+      
+      initial={{ opacity: 0, y: -60, scale: 0.92 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, y: -60, scale: 0.92 }}
+      
+      transition={{
+        duration: 0.45,
+        ease: [0.16, 1, 0.3, 1], // smoother & more premium
+      }}
+    >
+      {/* Glow Layer */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#00a5e0]/10 to-[#8b5cf6]/10 pointer-events-none rounded-[2rem]" />
+
+      {/* Icon */}
+      <div className="w-9 h-9 rounded-full bg-[#00a5e0]/10 flex items-center justify-center text-[#00a5e0] relative z-10">
+        <svg
+          className="w-5 h-5 drop-shadow-[0_2px_6px_rgba(0,165,224,0.35)]"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          strokeWidth="2.5"
         >
-          <div className="w-10 h-10 rounded-full bg-white text-[#00a5e0] flex items-center justify-center text-xl font-bold shadow-inner">✓</div>
-          <div>
-            <p className="font-extrabold text-lg">Success!</p>
-            <p className="text-sm opacity-90">Your message has been sent. We&apos;ll get back to you soon.</p>
-          </div>
-        </motion.div>
-      )}
+          <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+
+      {/* Text */}
+      <div className="relative z-10">
+        <p className="font-semibold text-[#00a5e0] tracking-wide">
+          Request received ⚡
+        </p>
+        <p className="text-sm text-gray-600">
+          Progress is underway
+        </p>
+      </div>
+    </motion.div>
+  )}
+</AnimatePresence>
 
       {/* Our Journey Section */}
-      <section className="py-32 px-6 text-center relative z-10 overflow-hidden">
+      <section className="py-10 px-6 text-center relative z-10 overflow-hidden">
         {/* Decorative Background Blob */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#1db6ff]/10 blur-[120px] rounded-full opacity-30 pointer-events-none"></div>
 
@@ -341,16 +370,29 @@ export default function ContactPage() {
           </div>
         </div>
 
-        <Reveal delay={0.8}>
-          <div className="mt-24">
-            <button
-              onClick={scrollToSection}
-              className="bg-[#01b8c2] text-white px-12 py-4 rounded-full font-black text-lg inline-block transition-all duration-300 hover:scale-110 hover:shadow-[0_0_30px_rgba(1,184,194,0.5)] border border-white/10"
-            >
-              Start Your Journey Now
-            </button>
-          </div>
-        </Reveal>
+
+      </section>
+
+      {/* CALL TO ACTION */}
+      <section className="py-10 px-5 relative flex justify-center">
+        <div className="relative z-10 text-center max-w-3xl w-full bg-white border border-gray-200 p-10 md:p-16 rounded-[3rem] shadow-xl backdrop-blur-md">
+          <Reveal>
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">Let&apos;s Build Something <br className="hidden md:block" /> <span className="text-[#00a5e0]">Amazing Together</span></h2>
+          </Reveal>
+          <Reveal delay={0.2}>
+            <p className="text-xl text-gray-600 mb-10">Stop blending in. Partner with us to create a digital presence that commands attention and converts visitors.</p>
+          </Reveal>
+          <Reveal delay={0.4}>
+            <div className="flex flex-col sm:flex-row justify-center gap-5">
+              <Link href="/about" className="primary-btn text-lg bg-[#00a5e0] text-white shadow-[0_5px_20px_rgba(1,184,194,0.4)] hover:shadow-[0_5px_20px_rgba(1,184,194,0.9)] py-4 px-8 rounded-full font-bold transition-all hover:scale-105 flex items-center justify-center">
+                About Our Agency
+              </Link>
+              <Link href="/services" className="primary-btn text-lg border-2 border-[#00a5e0] text-[#00a5e0] py-4 px-8 rounded-full shadow-[0_5px_20px_rgba(1,184,194,0.4)] hover:shadow-[0_5px_20px_rgba(1,184,194,0.7)] font-bold transition-all bg-[#00a5e0] hover: hover:scale-105 flex items-center justify-center">
+                Our Services
+              </Link>
+            </div>
+          </Reveal>
+        </div>
       </section>
 
       <Footer />

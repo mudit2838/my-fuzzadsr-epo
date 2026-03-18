@@ -10,6 +10,7 @@ import {
 } from "react-icons/fa";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
+import { SectionHeading } from "../components/SectionHeading";
 import BackgroundGlow from "../components/BackgroundGlow";
 import { blogPosts, featuredPost, regularPosts } from "../lib/blog-data";
 
@@ -92,18 +93,9 @@ export default function BlogPage() {
               <FaBookOpen className="text-xs" /> Insights &amp; Resources
             </motion.div>
           </Reveal>
-          <Reveal delay={0.1}>
-            <motion.h1
-              className="text-5xl md:text-7xl font-bold tracking-tight mb-6"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-            >
-              The FuzzAds <span className="text-[#1db6ff]">Blog</span>
-            </motion.h1>
-          </Reveal>
+          <SectionHeading title="The FuzzAds Blog" highlight="Blog" noUnderline={true} />
           <Reveal delay={0.2}>
-            <p className="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-lg md:text-xl text-gray-100 max-w-3xl mx-auto leading-relaxed">
               Marketing strategies, design trends, and digital growth tips — straight from our team to your screen.
             </p>
           </Reveal>
@@ -233,21 +225,23 @@ export default function BlogPage() {
 
         {/* NEWSLETTER */}
         <section className="py-24 px-5 mt-16 relative flex justify-center">
-          <div className="relative z-10 text-center max-w-3xl w-full bg-white border border-gray-200 p-10 md:p-16 rounded-[3rem] shadow-xl">
-            <Reveal>
-              <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-                Never Miss an <span className="text-[#1db6ff]">Insight</span>
-              </h2>
-            </Reveal>
+          <div className="relative z-10 text-center max-w-4xl w-full bg-white border border-gray-200 p-12 md:p-20 rounded-[3.5rem] shadow-2xl backdrop-blur-md">
+            <SectionHeading 
+              title="Never Miss an Insight" 
+              highlight="Insight" 
+              noUnderline={true} 
+              textColor="text-gray-900" 
+              className="mb-8"
+            />
             <Reveal delay={0.15}>
-              <p className="text-gray-500 text-lg mb-8">
+              <p className="text-gray-600 text-xl mb-12 max-w-2xl mx-auto">
                 Get our best marketing guides, case studies, and growth tips delivered straight to your inbox — no spam, ever.
               </p>
             </Reveal>
             <Reveal delay={0.3}>
               <form
                 onSubmit={handleNewsletterSubmit}
-                className="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto"
+                className="flex flex-col sm:flex-row gap-4 max-w-xl mx-auto"
               >
                 <input
                   type="email"
@@ -255,21 +249,21 @@ export default function BlogPage() {
                   onChange={(e) => setNewsletterEmail(e.target.value)}
                   placeholder="Enter your email"
                   required
-                  className="flex-1 px-5 py-3 rounded-xl border border-gray-200 text-gray-900 text-sm outline-none focus:border-[#1db6ff] focus:ring-2 focus:ring-[#1db6ff]/20 transition-all"
+                  className="flex-1 px-6 py-4 rounded-2xl border border-gray-200 text-gray-900 text-base outline-none focus:border-[#1db6ff] focus:ring-2 focus:ring-[#1db6ff]/20 transition-all shadow-sm"
                 />
                 <motion.button
                   type="submit"
-                  whileHover={{ scale: 1.04 }}
-                  whileTap={{ scale: 0.96 }}
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
                   disabled={newsletterStatus === "loading"}
-                  className="bg-[#1db6ff] text-white font-bold px-7 py-3 rounded-xl text-sm shadow-[0_5px_20px_rgba(29,182,255,0.4)] hover:shadow-[0_8px_30px_rgba(29,182,255,0.55)] transition-all duration-300 whitespace-nowrap disabled:opacity-70"
+                  className="bg-[#1db6ff] text-white font-bold px-10 py-4 rounded-2xl text-base shadow-[0_8px_25px_rgba(29,182,255,0.4)] hover:shadow-[0_12px_35px_rgba(29,182,255,0.55)] transition-all duration-300 whitespace-nowrap disabled:opacity-70"
                 >
                   {newsletterStatus === "loading" ? "Subscribing..." : "Subscribe Free"}
                 </motion.button>
               </form>
               {newsletterMessage && (
                 <p
-                  className={`mt-4 text-sm font-medium ${
+                  className={`mt-6 text-base font-medium ${
                     newsletterStatus === "success" ? "text-green-600" : "text-red-500"
                   }`}
                 >
