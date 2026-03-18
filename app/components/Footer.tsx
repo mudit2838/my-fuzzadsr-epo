@@ -59,7 +59,7 @@ const Footer: React.FC = () => {
               <li><Link href="/#hero">Home</Link></li>
               <li><Link href="/#services">Services</Link></li>
               <li><Link href="/portfolio">Portfolio</Link></li>
-              <li><Link href="/sitemap">Site Map</Link></li>
+              <li><Link href="/sitemap.xml">Site Map</Link></li>
               <li><Link href="/about">About Us</Link></li>
               <li><Link href="/contact">Contact Us</Link></li>
               <li><Link href="/blog">Blog</Link></li>

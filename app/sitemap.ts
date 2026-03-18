@@ -43,7 +43,7 @@ const DATES = {
   faqs:               new Date("2025-03-08"),
 
   // Legal — rarely changes, update only when policies are revised
-  legal:              new Date("2025-01-011"),
+  legal:              new Date("2025-01-11"),
   privacyPolicy:      new Date("2025-01-12"),
   refundPolicy:       new Date("2025-01-13"),
   termsConditions:    new Date("2025-01-14"),
