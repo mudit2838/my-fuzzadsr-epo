@@ -4,8 +4,8 @@ import { FaRocket, FaLightbulb, FaHandshake, FaChartLine } from "react-icons/fa"
 
 export default function About() {
   const team = [
-    { name: "Hritik Singh", role: "Operational Head", img: "/team/mk photo.png" },
-    { name: "Anshul Shokhanda", role: "Sales Head", img: "/team/mk photo.png" },
+    { name: "Hritik Singh", role: "Operational Head", img: "/team/hritik's image.png" },
+    { name: "Anshul Shokhanda", role: "Sales Head", img: "/team/ansul's image.png" },
     { name: "Mudit Kumar", role: "App Developer", img: "/team/mk photo.png" },
     { name: "Saksham Gahlaut", role: "Web Developer", img: "/team/sksm.png" },
   ];
@@ -164,7 +164,7 @@ export default function About() {
 
                   <div className="w-56 h-56 rounded-3xl overflow-hidden border-4 border-[#00a5e0]/20 shadow-xl flex-shrink-0 group-hover:border-[#00a5e0] transition-colors duration-500">
                     <img
-                      src="/team/mk photo.png"
+                      src="/team/pratham's image.png"
                       alt="Pratham Chaudhary - Founder & CEO"
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                       loading="lazy"
